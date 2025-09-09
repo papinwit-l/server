@@ -1,7 +1,7 @@
 // src/config/config.js
 module.exports = {
-  PORT: process.env.PORT || 3001,
-  CLIENT_URL: process.env.CLIENT_URL || "http://localhost:3000",
+  PORT: process.env.PORT || 9000,
+  CLIENT_URL: process.env.CLIENT_URL || "http://localhost:5174",
 
   // Game configuration
   GAME_CONFIG: {

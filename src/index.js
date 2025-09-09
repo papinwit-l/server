@@ -5,12 +5,13 @@ const socketIo = require("socket.io");
 const cors = require("cors");
 const socketHandler = require("./socket/socketHandler");
 const { PORT } = require("./config/config");
+const config = require("./config/config");
 
 const app = express();
 const server = http.createServer(app);
 const io = socketIo(server, {
   cors: {
-    origin: process.env.CLIENT_URL || "http://localhost:3000",
+    origin: config.CLIENT_URL,
     methods: ["GET", "POST"],
   },
 });
@@ -39,7 +40,5 @@ socketHandler(io);
 // Start server
 server.listen(PORT, () => {
   console.log(`🚀 Cosmic Othello Server running on port ${PORT}`);
-  console.log(
-    `🌐 Client URL: ${process.env.CLIENT_URL || "http://localhost:3000"}`
-  );
+  console.log(`🌐 Client URL: ${config.CLIENT_URL}`);
 });
